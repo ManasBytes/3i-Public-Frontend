@@ -5,9 +5,9 @@ import { RightSidebar } from '../components/metrics';
 
 export function Dashboard() {
   return (
-    <div className="min-h-screen flex flex-col overflow-hidden selection:bg-primary selection:text-black">
+    <div className="h-screen flex flex-col overflow-hidden selection:bg-primary selection:text-black">
       <Header />
-      <main className="flex-1 flex overflow-hidden">
+      <main className="flex-1 flex overflow-hidden min-h-0">
         <LeftSidebar />
         <TimelinePanel />
         <RightSidebar />

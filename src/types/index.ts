@@ -31,3 +31,55 @@ export interface MetricData {
   change?: string;
   status?: string;
 }
+
+// Incident Detail Types
+export interface SourceUpdate {
+  id: string;
+  source: string;
+  sourceColor: 'reuters' | 'bbc' | 'toi' | 'aljazeera' | 'blue';
+  description: string;
+  updateCount: number;
+  lastUpdate: string;
+}
+
+export interface TimelinePhase {
+  id: string;
+  phase: string;
+  events: PhaseEvent[];
+}
+
+export interface PhaseEvent {
+  id: string;
+  source: string;
+  sourceColor: 'reuters' | 'bbc' | 'toi' | 'aljazeera' | 'primary' | 'blue';
+  timestamp: string;
+  confidence: number;
+  description: string;
+  isOfficial?: boolean;
+}
+
+export interface ExtractedEntity {
+  id: string;
+  name: string;
+  type: 'Official' | 'Watchlist' | 'Correspondent' | 'Suspect' | 'Witness';
+}
+
+export interface LocationEntity {
+  id: string;
+  name: string;
+  isPrimary?: boolean;
+}
+
+export interface IncidentDetail {
+  id: string;
+  caseId: string;
+  severity: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
+  timestamp: string;
+  title: string;
+  status: 'ACTIVE_INVESTIGATION' | 'MONITORING' | 'RESOLVED' | 'ARCHIVED';
+  sources: SourceUpdate[];
+  timeline: TimelinePhase[];
+  entities: ExtractedEntity[];
+  locations: LocationEntity[];
+  reliabilityScore: number;
+}

@@ -77,7 +77,7 @@ export function TerminalOutput() {
   };
 
   return (
-    <div className="h-32 bg-black border-t border-border-dark p-3 font-mono text-[10px] flex flex-col justify-between">
+    <div className="h-32 bg-black border-t border-border-dark p-3 font-mono text-[10px] flex flex-col justify-between shrink-0">
       <div className="space-y-2">
         <div className="flex items-center gap-2">
           <span className={`w-2 h-2 rounded-full ${getDotColor()} ${connectionStatus === 'stable' ? '' : 'animate-pulse'}`} />

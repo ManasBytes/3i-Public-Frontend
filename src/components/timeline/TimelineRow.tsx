@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import type { TimelineEntry } from '../../types';
 import { SourceBadge } from './SourceBadge';
 import { CategoryTag } from './CategoryTag';
@@ -9,8 +10,17 @@ interface TimelineRowProps {
 }
 
 export function TimelineRow({ entry }: TimelineRowProps) {
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    navigate(`/incident/${entry.id}`);
+  };
+
   return (
-    <tr>
+    <tr
+      onClick={handleClick}
+      className="cursor-pointer hover:bg-white/5 transition-colors"
+    >
       <td className="p-3 text-slate-400 border-r border-border-dark">{entry.timestamp}</td>
       <td className="p-3 border-r border-border-dark">
         <SourceBadge source={entry.source} color={entry.sourceColor} />

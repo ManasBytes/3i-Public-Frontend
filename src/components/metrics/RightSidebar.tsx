@@ -14,14 +14,14 @@ export function RightSidebar() {
   ];
 
   return (
-    <aside className="w-80 bg-panel-dark border-l border-border-dark flex flex-col shrink-0">
-      <div className="p-3 border-b border-border-dark bg-background-dark">
+    <aside className="w-80 bg-panel-dark border-l border-border-dark flex flex-col shrink-0 h-full overflow-hidden">
+      <div className="p-3 border-b border-border-dark bg-background-dark shrink-0">
         <h2 className="font-mono text-[11px] font-bold text-slate-500 uppercase tracking-widest flex justify-between">
           Aggregated Metrics
           <MaterialIcon name="analytics" className="text-[14px]" />
         </h2>
       </div>
-      <div className="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-6">
+      <div className="flex-1 overflow-y-auto hidden-scrollbar p-4 space-y-6">
         <div className="p-3 border border-border-dark bg-black/40">
           <p className="font-mono text-[10px] text-slate-500 uppercase mb-3 border-b border-border-dark pb-1">
             Ingestion Pipeline

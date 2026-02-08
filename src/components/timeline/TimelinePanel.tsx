@@ -4,8 +4,8 @@ import { timelineData } from '../../data/mockData';
 
 export function TimelinePanel() {
   return (
-    <section className="flex-1 flex flex-col bg-background-dark min-w-0">
-      <div className="p-3 border-b border-border-dark flex items-center justify-between bg-panel-dark">
+    <section className="flex-1 flex flex-col bg-background-dark min-w-0 h-full overflow-hidden">
+      <div className="p-3 border-b border-border-dark flex items-center justify-between bg-panel-dark shrink-0">
         <h2 className="font-mono text-xs font-bold text-white uppercase tracking-widest flex items-center gap-2">
           <StatusDot color="primary" size="sm" /> Master Timeline
         </h2>
@@ -25,7 +25,7 @@ export function TimelinePanel() {
           </div>
         </div>
       </div>
-      <div className="flex-1 overflow-auto custom-scrollbar relative">
+      <div className="flex-1 overflow-auto hidden-scrollbar relative">
         <div className="scanline" />
         <table className="w-full text-left border-collapse data-table">
           <thead className="sticky top-0 bg-background-dark/95 backdrop-blur-sm z-10">

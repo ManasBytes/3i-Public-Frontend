@@ -8,14 +8,14 @@ export function LeftSidebar() {
   const totalClosed = categoryData.reduce((sum, cat) => sum + cat.closed, 0);
 
   return (
-    <aside className="w-72 bg-panel-dark border-r border-border-dark flex flex-col shrink-0">
-      <div className="p-3 border-b border-border-dark bg-background-dark">
+    <aside className="w-72 bg-panel-dark border-r border-border-dark flex flex-col shrink-0 h-full overflow-hidden">
+      <div className="p-3 border-b border-border-dark bg-background-dark shrink-0">
         <h2 className="font-mono text-[11px] font-bold text-slate-500 uppercase tracking-widest flex justify-between">
           Category Distribution
           <MaterialIcon name="query_stats" className="text-[14px]" />
         </h2>
       </div>
-      <div className="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-5">
+      <div className="flex-1 overflow-y-auto hidden-scrollbar p-3 space-y-5">
         {categoryData.map((category) => (
           <CategoryCard key={category.name} category={category} />
         ))}
@@ -24,7 +24,7 @@ export function LeftSidebar() {
           <SummaryCard label="Total Closed" value={totalClosed} color="primary" />
         </div>
       </div>
-      <div className="p-3 border-t border-border-dark font-mono text-[9px] text-slate-600 uppercase">
+      <div className="p-3 border-t border-border-dark font-mono text-[9px] text-slate-600 uppercase shrink-0">
         Made By Manas
       </div>
     </aside>
